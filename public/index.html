@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chai Break · Deploy Board</title>
+  <style>
+    :root { --bg:#1d1611; --card:#2a2019; --ink:#f3e9dc; --muted:#b9a58f; --accent:#e8a33d; --ok:#7fc77a; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
+           font-family: Georgia, "Times New Roman", serif; padding:16px; }
+    .card { width:100%; max-width:520px; background:var(--card); border-radius:14px; padding:28px; border:1px solid #3d2f24; }
+    h1 { margin:0 0 4px; font-size:28px; }
+    .sub { color:var(--muted); margin:0 0 24px; font-style:italic; }
+    .cup { font-size:56px; text-align:center; }
+    .steam span { display:inline-block; width:6px; height:18px; margin:0 4px; border-radius:3px; background:var(--muted);
+                  opacity:.5; animation: rise 2s infinite ease-in-out; }
+    .steam span:nth-child(2){ animation-delay:.4s } .steam span:nth-child(3){ animation-delay:.8s }
+    @keyframes rise { 0%{transform:translateY(8px);opacity:0} 50%{opacity:.6} 100%{transform:translateY(-10px);opacity:0} }
+    .steam { text-align:center; height:22px; }
+    dl { display:grid; grid-template-columns:auto 1fr; gap:8px 16px; font-family: ui-monospace, Consolas, monospace; font-size:14px; }
+    dt { color:var(--muted); } dd { margin:0; word-break:break-all; }
+    .ok { color:var(--ok); }
+    .fortune { margin-top:22px; padding:14px; border-left:3px solid var(--accent); background:#33271e; border-radius:6px; }
+    button { margin-top:14px; background:var(--accent); color:#1d1611; border:0; padding:10px 16px; border-radius:8px;
+             font-weight:bold; cursor:pointer; font-family:inherit; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="steam"><span></span><span></span><span></span></div>
+    <div class="cup">☕</div>
+    <h1>Chai Break</h1>
+    <p class="sub">Push to main, sip your chai, and the pipeline does the rest.</p>
+
+    <dl>
+      <dt>status</dt>  <dd class="ok" id="status">checking…</dd>
+      <dt>commit</dt>  <dd id="commit">…</dd>
+      <dt>built at</dt><dd id="built">…</dd>
+      <dt>built by</dt><dd id="by">…</dd>
+    </dl>
+
+    <div class="fortune" id="fortune">Brewing a fortune…</div>
+    <button onclick="loadFortune()">Another cup</button>
+  </main>
+
+  <script>
+    async function getJSON(url) { return (await fetch(url)).json(); }
+    async function loadFortune() {
+      document.getElementById('fortune').textContent = (await getJSON('/api/fortune')).fortune;
+    }
+    (async () => {
+      const health = await getJSON('/health');
+      document.getElementById('status').textContent = health.status === 'ok' ? 'live and steaming' : 'cold';
+      const b = await getJSON('/api/build');
+      document.getElementById('commit').textContent = b.commit;
+      document.getElementById('built').textContent = new Date(b.builtAt).toLocaleString();
+      document.getElementById('by').textContent = b.by;
+      loadFortune();
+    })();
+  </script>
+</body>
+</html>

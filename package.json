@@ -1,0 +1,14 @@
+{
+  "name": "chai-break-deploy",
+  "version": "1.0.0",
+  "description": "A tiny Node.js app that shows which commit is live — deployed by GitHub Actions to Docker Hub.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
