@@ -1,13 +1,18 @@
-name: Chai Break CI/CD
+name: Task 1 - Chai Break CI/CD
 
-# Runs on every push to main (and you can also start it by hand from the Actions tab)
+# GitHub only reads workflows from the repo root, so this file lives here
+# and works on the task1-github-actions/ folder.
 on:
   push:
     branches: [ main ]
+    paths:
+      - 'task1-github-actions/**'
+      - '.github/workflows/main.yml'
   workflow_dispatch:
 
 env:
   IMAGE_NAME: ${{ secrets.DOCKERHUB_USERNAME }}/chai-break
+  APP_DIR: task1-github-actions
 
 jobs:
   # ---------- Stage 1: TEST ----------
@@ -16,7 +21,10 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [20, 22]          # run tests on two Node versions
+        node: [20, 22]
+    defaults:
+      run:
+        working-directory: task1-github-actions
     steps:
       - name: Get the code
         uses: actions/checkout@v4
@@ -32,7 +40,7 @@ jobs:
   # ---------- Stage 2: BUILD + PUSH ----------
   build-and-push:
     name: 2. Brew and ship the image
-    needs: test                 # only runs if every test passed
+    needs: test
     runs-on: ubuntu-latest
     outputs:
       short_sha: ${{ steps.vars.outputs.short_sha }}
@@ -58,7 +66,7 @@ jobs:
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
-          context: .
+          context: ./task1-github-actions
           push: true
           tags: |
             ${{ env.IMAGE_NAME }}:latest

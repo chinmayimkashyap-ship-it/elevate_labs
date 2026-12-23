@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pipeline Pulse</title>
+  <style>
+    :root { --bg:#0f1b2d; --card:#162538; --ink:#e8f0fa; --muted:#8aa0bb; --accent:#4cc3ff; --ok:#6be28a; }
+    * { box-sizing: border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
+           font-family: system-ui, Segoe UI, sans-serif; padding:16px; }
+    .card { width:100%; max-width:520px; background:var(--card); border-radius:14px; padding:28px; border:1px solid #243a55; }
+    h1 { margin:0 0 4px; font-size:26px; }
+    .sub { color:var(--muted); margin:0 0 22px; }
+    .pulse { width:14px; height:14px; border-radius:50%; background:var(--ok); display:inline-block; margin-right:8px;
+             animation: beat 1.2s infinite; }
+    @keyframes beat { 0%{box-shadow:0 0 0 0 rgba(107,226,138,.6)} 70%{box-shadow:0 0 0 14px rgba(107,226,138,0)} 100%{box-shadow:0 0 0 0 rgba(107,226,138,0)} }
+    .big { font-size:54px; font-weight:700; color:var(--accent); margin:8px 0 18px; }
+    dl { display:grid; grid-template-columns:auto 1fr; gap:8px 16px; font-family: ui-monospace, Consolas, monospace; font-size:14px; }
+    dt { color:var(--muted); } dd { margin:0; word-break:break-all; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1><span class="pulse"></span>Pipeline Pulse</h1>
+    <p class="sub">Deployed by Jenkins. Every commit changes the number below.</p>
+    <div class="big">build #<span id="build">…</span></div>
+    <dl>
+      <dt>status</dt>   <dd id="status">checking…</dd>
+      <dt>commit</dt>   <dd id="commit">…</dd>
+      <dt>built at</dt> <dd id="built">…</dd>
+      <dt>built by</dt> <dd id="by">…</dd>
+      <dt>uptime</dt>   <dd id="uptime">…</dd>
+    </dl>
+  </main>
+  <script>
+    async function refresh() {
+      const health = await (await fetch('/health')).json();
+      const i = await (await fetch('/api/info')).json();
+      document.getElementById('status').textContent = health.status === 'ok' ? 'healthy' : 'down';
+      document.getElementById('build').textContent = i.build;
+      document.getElementById('commit').textContent = i.commit;
+      document.getElementById('built').textContent = new Date(i.builtAt).toLocaleString();
+      document.getElementById('by').textContent = i.by;
+      document.getElementById('uptime').textContent = i.uptime + ' s';
+    }
+    refresh();
+    setInterval(refresh, 2000);
+  </script>
+</body>
+</html>

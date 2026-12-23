@@ -1,0 +1,95 @@
+// Declarative pipeline: Checkout -> Test -> Build -> Deploy -> Verify
+pipeline {
+    agent any
+
+    options {
+        timestamps()
+        disableConcurrentBuilds()
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+        timeout(time: 15, unit: 'MINUTES')
+    }
+
+    // Look for new commits every 2 minutes (works on a laptop, no public URL needed).
+    triggers {
+        pollSCM('H/2 * * * *')
+    }
+
+    environment {
+        IMAGE     = 'pipeline-pulse'
+        CONTAINER = 'pipeline-pulse'
+        HOST_PORT = '3001'
+        APP_DIR   = 'task2-jenkins'   // this task lives in a sub-folder of the repo
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                script {
+                    env.SHORT_SHA = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+                }
+                echo "Building commit ${env.SHORT_SHA} as build #${env.BUILD_NUMBER}"
+            }
+        }
+
+        // The Dockerfile has a "test" stage that runs `npm test` inside Node 20.
+        // Failing tests = failing build, and nothing gets deployed.
+        stage('Test') {
+            steps {
+                dir(env.APP_DIR) {
+                    sh 'docker build --target test -t ${IMAGE}:test .'
+                }
+            }
+        }
+
+        stage('Build') {
+            steps {
+                dir(env.APP_DIR) {
+                    sh '''
+                        docker build --target runtime \
+                          --build-arg BUILD_NUMBER=${BUILD_NUMBER} \
+                          --build-arg GIT_COMMIT_SHORT=${SHORT_SHA} \
+                          --build-arg BUILD_TIME=$(date -u +%Y-%m-%dT%H:%M:%SZ) \
+                          --build-arg BUILT_BY=Jenkins \
+                          -t ${IMAGE}:${BUILD_NUMBER} \
+                          -t ${IMAGE}:latest .
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                    docker rm -f ${CONTAINER} || true
+                    docker run -d --name ${CONTAINER} \
+                      -p ${HOST_PORT}:3000 \
+                      --restart unless-stopped \
+                      ${IMAGE}:${BUILD_NUMBER}
+                '''
+            }
+        }
+
+        // Ask the running container if it is healthy (retry for up to ~20 seconds).
+        stage('Verify') {
+            steps {
+                retry(10) {
+                    sh '''
+                        sleep 2
+                        docker exec ${CONTAINER} wget -qO- http://localhost:3000/health
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo "Deployed! Open http://localhost:${env.HOST_PORT} and look for build #${env.BUILD_NUMBER}"
+        }
+        failure {
+            echo 'Pipeline failed. Container logs (if any):'
+            sh 'docker logs ${CONTAINER} || true'
+        }
+    }
+}

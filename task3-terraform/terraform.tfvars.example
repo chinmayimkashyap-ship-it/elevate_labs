@@ -1,0 +1,10 @@
+# Copy this file to terraform.tfvars and edit. (terraform.tfvars is git-ignored.)
+
+owner_name    = "Your Name"
+external_port = 8088
+
+# Windows with Docker Desktop (default, no need to set):
+# docker_host = "npipe:////./pipe/docker_engine"
+
+# Linux or macOS:
+# docker_host = "unix:///var/run/docker.sock"
