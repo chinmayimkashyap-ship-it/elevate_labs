@@ -1,2 +1,2 @@
 Base: water, milk, tea leaves, sugar
-Spice: elaichi
+Spice: ginger and elaichi origin/dev
