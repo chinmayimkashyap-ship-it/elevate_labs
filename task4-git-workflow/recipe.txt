@@ -1,2 +1,2 @@
 Base: water, milk, tea leaves, sugar
-Spice: none yet
+Spice: elaichi
