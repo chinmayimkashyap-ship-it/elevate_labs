@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chinmayi's DevOps Chai Stall</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="board">
+    <h1>Chinmayi's Chai Stall</h1>
+    <p class="sub">Today's menu: things I brewed in my DevOps internship</p>
+
+    <ul>
+      <li><button data-note="GitHub Actions tests the app, builds a Docker image and pushes it to Docker Hub.">Pipeline Chai <span>Task 1</span></button></li>
+      <li><button data-note="A Jenkinsfile that tests, builds, deploys and verifies on each new commit.">Jenkins Filter Coffee <span>Task 2</span></button></li>
+      <li><button data-note="Terraform creates and destroys an nginx container from one file.">Terraform Lassi <span>Task 3</span></button></li>
+      <li><button data-note="Branches, pull requests, tags and one merge conflict between ginger and elaichi.">Git Masala Chai <span>Task 4</span></button></li>
+      <li><button data-note="The page you are reading, served free by GitHub Pages.">Static Sulaimani <span>Task 6</span></button></li>
+    </ul>
+
+    <p id="note" aria-live="polite">Tap an item to see what's in it.</p>
+    <p class="foot"><a href="https://github.com/chinmayimkashyap-ship-it/elevate_labs">See the kitchen (my repo)</a></p>
+  </main>
+
+  <script>
+    const note = document.getElementById("note");
+    document.querySelectorAll("button").forEach((item) => {
+      item.addEventListener("click", () => { note.textContent = item.dataset.note; });
+    });
+  </script>
+</body>
+</html>
