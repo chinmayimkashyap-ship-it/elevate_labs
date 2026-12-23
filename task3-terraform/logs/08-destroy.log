@@ -1,0 +1,134 @@
+[0m[1mdocker_image.nginx: Refreshing state... [id=sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8nginx:alpine][0m
+[0m[1mdocker_container.web: Refreshing state... [id=a6061d10f3a0a67d6d1501d60c4199713ae6016b4801ac0bb1545fae3773a6a3][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # docker_container.web[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_container" "web" {
+      [31m-[0m[0m attach                                      = false [90m-> null[0m[0m
+      [31m-[0m[0m command                                     = [
+          [31m-[0m[0m "nginx",
+          [31m-[0m[0m "-g",
+          [31m-[0m[0m "daemon off;",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m container_read_refresh_timeout_milliseconds = 15000 [90m-> null[0m[0m
+      [31m-[0m[0m cpu_shares                                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m dns                                         = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_opts                                    = [] [90m-> null[0m[0m
+      [31m-[0m[0m dns_search                                  = [] [90m-> null[0m[0m
+      [31m-[0m[0m entrypoint                                  = [
+          [31m-[0m[0m "/docker-entrypoint.sh",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m env                                         = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m group_add                                   = [] [90m-> null[0m[0m
+      [31m-[0m[0m hostname                                    = "a6061d10f3a0" [90m-> null[0m[0m
+      [31m-[0m[0m id                                          = "a6061d10f3a0a67d6d1501d60c4199713ae6016b4801ac0bb1545fae3773a6a3" [90m-> null[0m[0m
+      [31m-[0m[0m image                                       = "sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8" [90m-> null[0m[0m
+      [31m-[0m[0m init                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m ipc_mode                                    = "private" [90m-> null[0m[0m
+      [31m-[0m[0m log_driver                                  = "local" [90m-> null[0m[0m
+      [31m-[0m[0m log_opts                                    = {} [90m-> null[0m[0m
+      [31m-[0m[0m logs                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m max_retry_count                             = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory                                      = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory_reservation                          = 0 [90m-> null[0m[0m
+      [31m-[0m[0m memory_swap                                 = 0 [90m-> null[0m[0m
+      [31m-[0m[0m must_run                                    = true [90m-> null[0m[0m
+      [31m-[0m[0m name                                        = "terraform-nginx" [90m-> null[0m[0m
+      [31m-[0m[0m network_data                                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m gateway                   = "172.17.0.1"
+              [31m-[0m[0m global_ipv6_prefix_length = 0
+              [31m-[0m[0m ip_address                = "172.17.0.2"
+              [31m-[0m[0m ip_prefix_length          = 16
+              [31m-[0m[0m mac_address               = "fa:17:0c:be:ba:19"
+              [31m-[0m[0m network_name              = "bridge"
+                [90m# (2 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m network_mode                                = "bridge" [90m-> null[0m[0m
+      [31m-[0m[0m privileged                                  = false [90m-> null[0m[0m
+      [31m-[0m[0m publish_all_ports                           = false [90m-> null[0m[0m
+      [31m-[0m[0m read_only                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m remove_volumes                              = true [90m-> null[0m[0m
+      [31m-[0m[0m restart                                     = "no" [90m-> null[0m[0m
+      [31m-[0m[0m rm                                          = false [90m-> null[0m[0m
+      [31m-[0m[0m runtime                                     = "runc" [90m-> null[0m[0m
+      [31m-[0m[0m security_opts                               = [] [90m-> null[0m[0m
+      [31m-[0m[0m shm_size                                    = 64 [90m-> null[0m[0m
+      [31m-[0m[0m start                                       = true [90m-> null[0m[0m
+      [31m-[0m[0m stdin_open                                  = false [90m-> null[0m[0m
+      [31m-[0m[0m stop_signal                                 = "SIGQUIT" [90m-> null[0m[0m
+      [31m-[0m[0m stop_timeout                                = 0 [90m-> null[0m[0m
+      [31m-[0m[0m storage_opts                                = {} [90m-> null[0m[0m
+      [31m-[0m[0m sysctls                                     = {} [90m-> null[0m[0m
+      [31m-[0m[0m tmpfs                                       = {} [90m-> null[0m[0m
+      [31m-[0m[0m tty                                         = false [90m-> null[0m[0m
+      [31m-[0m[0m wait                                        = false [90m-> null[0m[0m
+      [31m-[0m[0m wait_timeout                                = 60 [90m-> null[0m[0m
+      [31m-[0m[0m working_dir                                 = "/" [90m-> null[0m[0m
+        [90m# (6 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m ports {
+          [31m-[0m[0m external = 8088 [90m-> null[0m[0m
+          [31m-[0m[0m internal = 80 [90m-> null[0m[0m
+          [31m-[0m[0m ip       = "0.0.0.0" [90m-> null[0m[0m
+          [31m-[0m[0m protocol = "tcp" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m upload {
+          [31m-[0m[0m content        = <<-EOT
+                <!doctype html>
+                <html lang="en">
+                <head>
+                  <meta charset="utf-8">
+                  <meta name="viewport" content="width=device-width, initial-scale=1">
+                  <title>Built by Terraform</title>
+                  <style>
+                    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#12091f; color:#efe6ff;
+                           font-family: system-ui, Segoe UI, sans-serif; }
+                    .box { text-align:center; padding:32px; border:1px solid #3b2a5e; border-radius:14px; background:#1c1230; max-width:520px; }
+                    h1 { margin:0 0 8px; color:#b794ff; }
+                    code { background:#2a1b47; padding:2px 8px; border-radius:6px; }
+                  </style>
+                </head>
+                <body>
+                  <div class="box">
+                    <h1>I was created by Terraform</h1>
+                    <p>No clicking. No <code>docker run</code>. Just <code>main.tf</code>.</p>
+                    <p>Owner: <b>DevOps Intern</b></p>
+                    <p>Run <code>terraform destroy</code> and I vanish.</p>
+                  </div>
+                </body>
+                </html>
+            EOT [90m-> null[0m[0m
+          [31m-[0m[0m executable     = false [90m-> null[0m[0m
+          [31m-[0m[0m file           = "/usr/share/nginx/html/index.html" [90m-> null[0m[0m
+            [90m# (4 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1m  # docker_image.nginx[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "docker_image" "nginx" {
+      [31m-[0m[0m id           = "sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8nginx:alpine" [90m-> null[0m[0m
+      [31m-[0m[0m image_id     = "sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8" [90m-> null[0m[0m
+      [31m-[0m[0m keep_locally = true [90m-> null[0m[0m
+      [31m-[0m[0m name         = "nginx:alpine" [90m-> null[0m[0m
+      [31m-[0m[0m repo_digest  = "nginx@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8" [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 2 to destroy.
+
+Changes to Outputs:
+  [31m-[0m[0m container_id = "a6061d10f3a0a67d6d1501d60c4199713ae6016b4801ac0bb1545fae3773a6a3" [90m-> null[0m[0m
+  [31m-[0m[0m website_url  = "http://localhost:8088" [90m-> null[0m[0m
+[0m[1mdocker_container.web: Destroying... [id=a6061d10f3a0a67d6d1501d60c4199713ae6016b4801ac0bb1545fae3773a6a3][0m[0m
+[0m[1mdocker_container.web: Destruction complete after 1s[0m
+[0m[1mdocker_image.nginx: Destroying... [id=sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8nginx:alpine][0m[0m
+[0m[1mdocker_image.nginx: Destruction complete after 0s[0m
+[0m[1m[32m
+Destroy complete! Resources: 2 destroyed.[0m

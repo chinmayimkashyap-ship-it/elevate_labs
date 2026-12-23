@@ -1,0 +1,105 @@
+# docker_container.web:
+resource "docker_container" "web" {
+    attach                                      = false
+    bridge                                      = [90mnull[0m[0m
+    command                                     = [
+        "nginx",
+        "-g",
+        "daemon off;",
+    ]
+    container_read_refresh_timeout_milliseconds = 15000
+    cpu_set                                     = [90mnull[0m[0m
+    cpu_shares                                  = 0
+    domainname                                  = [90mnull[0m[0m
+    entrypoint                                  = [
+        "/docker-entrypoint.sh",
+    ]
+    env                                         = (sensitive value)
+    hostname                                    = "a6061d10f3a0"
+    id                                          = "a6061d10f3a0a67d6d1501d60c4199713ae6016b4801ac0bb1545fae3773a6a3"
+    image                                       = "sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8"
+    init                                        = false
+    ipc_mode                                    = "private"
+    log_driver                                  = "local"
+    logs                                        = false
+    max_retry_count                             = 0
+    memory                                      = 0
+    memory_reservation                          = 0
+    memory_swap                                 = 0
+    must_run                                    = true
+    name                                        = "terraform-nginx"
+    network_data                                = [
+        {
+            gateway                   = "172.17.0.1"
+            global_ipv6_address       = [90mnull[0m[0m
+            global_ipv6_prefix_length = 0
+            ip_address                = "172.17.0.2"
+            ip_prefix_length          = 16
+            ipv6_gateway              = [90mnull[0m[0m
+            mac_address               = "fa:17:0c:be:ba:19"
+            network_name              = "bridge"
+        },
+    ]
+    network_mode                                = "bridge"
+    pid_mode                                    = [90mnull[0m[0m
+    privileged                                  = false
+    publish_all_ports                           = false
+    read_only                                   = false
+    remove_volumes                              = true
+    restart                                     = "no"
+    rm                                          = false
+    runtime                                     = "runc"
+    security_opts                               = []
+    shm_size                                    = 64
+    start                                       = true
+    stdin_open                                  = false
+    stop_signal                                 = "SIGQUIT"
+    stop_timeout                                = 0
+    tty                                         = false
+    user                                        = [90mnull[0m[0m
+    userns_mode                                 = [90mnull[0m[0m
+    wait                                        = false
+    wait_timeout                                = 60
+    working_dir                                 = "/"
+
+    ports {
+        external = 8088
+        internal = 80
+        ip       = "0.0.0.0"
+        protocol = "tcp"
+    }
+
+    upload {
+        content        = <<-EOT
+            <!doctype html>
+            <html lang="en">
+            <head>
+              <meta charset="utf-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1">
+              <title>Built by Terraform</title>
+              <style>
+                body { margin:0; min-height:100vh; display:grid; place-items:center; background:#12091f; color:#efe6ff;
+                       font-family: system-ui, Segoe UI, sans-serif; }
+                .box { text-align:center; padding:32px; border:1px solid #3b2a5e; border-radius:14px; background:#1c1230; max-width:520px; }
+                h1 { margin:0 0 8px; color:#b794ff; }
+                code { background:#2a1b47; padding:2px 8px; border-radius:6px; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+                <h1>I was created by Terraform</h1>
+                <p>No clicking. No <code>docker run</code>. Just <code>main.tf</code>.</p>
+                <p>Owner: <b>DevOps Intern</b></p>
+                <p>Run <code>terraform destroy</code> and I vanish.</p>
+              </div>
+            </body>
+            </html>
+        EOT
+        content_base64 = [90mnull[0m[0m
+        executable     = false
+        file           = "/usr/share/nginx/html/index.html"
+        permissions    = [90mnull[0m[0m
+        source         = [90mnull[0m[0m
+        source_hash    = [90mnull[0m[0m
+    }
+}

@@ -1,0 +1,108 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [32m+[0m create[0m
+
+Terraform will perform the following actions:
+
+[1m  # docker_container.web[0m will be created
+[0m  [32m+[0m[0m resource "docker_container" "web" {
+      [32m+[0m[0m attach                                      = false
+      [32m+[0m[0m bridge                                      = (known after apply)
+      [32m+[0m[0m command                                     = (known after apply)
+      [32m+[0m[0m container_logs                              = (known after apply)
+      [32m+[0m[0m container_read_refresh_timeout_milliseconds = 15000
+      [32m+[0m[0m entrypoint                                  = (known after apply)
+      [32m+[0m[0m env                                         = (sensitive value)
+      [32m+[0m[0m exit_code                                   = (known after apply)
+      [32m+[0m[0m hostname                                    = (known after apply)
+      [32m+[0m[0m id                                          = (known after apply)
+      [32m+[0m[0m image                                       = (known after apply)
+      [32m+[0m[0m init                                        = (known after apply)
+      [32m+[0m[0m ipc_mode                                    = (known after apply)
+      [32m+[0m[0m log_driver                                  = (known after apply)
+      [32m+[0m[0m logs                                        = false
+      [32m+[0m[0m memory_reservation                          = 0
+      [32m+[0m[0m must_run                                    = true
+      [32m+[0m[0m name                                        = "terraform-nginx"
+      [32m+[0m[0m network_data                                = (known after apply)
+      [32m+[0m[0m network_mode                                = "bridge"
+      [32m+[0m[0m read_only                                   = false
+      [32m+[0m[0m remove_volumes                              = true
+      [32m+[0m[0m restart                                     = "no"
+      [32m+[0m[0m rm                                          = false
+      [32m+[0m[0m runtime                                     = (known after apply)
+      [32m+[0m[0m security_opts                               = (known after apply)
+      [32m+[0m[0m shm_size                                    = (known after apply)
+      [32m+[0m[0m start                                       = true
+      [32m+[0m[0m stdin_open                                  = false
+      [32m+[0m[0m stop_signal                                 = (known after apply)
+      [32m+[0m[0m stop_timeout                                = (known after apply)
+      [32m+[0m[0m tty                                         = false
+      [32m+[0m[0m wait                                        = false
+      [32m+[0m[0m wait_timeout                                = 60
+
+      [32m+[0m[0m healthcheck (known after apply)
+
+      [32m+[0m[0m labels (known after apply)
+
+      [32m+[0m[0m ports {
+          [32m+[0m[0m external = 8088
+          [32m+[0m[0m internal = 80
+          [32m+[0m[0m ip       = "0.0.0.0"
+          [32m+[0m[0m protocol = "tcp"
+        }
+
+      [32m+[0m[0m upload {
+          [32m+[0m[0m content        = <<-EOT
+                <!doctype html>
+                <html lang="en">
+                <head>
+                  <meta charset="utf-8">
+                  <meta name="viewport" content="width=device-width, initial-scale=1">
+                  <title>Built by Terraform</title>
+                  <style>
+                    body { margin:0; min-height:100vh; display:grid; place-items:center; background:#12091f; color:#efe6ff;
+                           font-family: system-ui, Segoe UI, sans-serif; }
+                    .box { text-align:center; padding:32px; border:1px solid #3b2a5e; border-radius:14px; background:#1c1230; max-width:520px; }
+                    h1 { margin:0 0 8px; color:#b794ff; }
+                    code { background:#2a1b47; padding:2px 8px; border-radius:6px; }
+                  </style>
+                </head>
+                <body>
+                  <div class="box">
+                    <h1>I was created by Terraform</h1>
+                    <p>No clicking. No <code>docker run</code>. Just <code>main.tf</code>.</p>
+                    <p>Owner: <b>DevOps Intern</b></p>
+                    <p>Run <code>terraform destroy</code> and I vanish.</p>
+                  </div>
+                </body>
+                </html>
+            EOT
+          [32m+[0m[0m executable     = false
+          [32m+[0m[0m file           = "/usr/share/nginx/html/index.html"
+            [90m# (4 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1m  # docker_image.nginx[0m will be created
+[0m  [32m+[0m[0m resource "docker_image" "nginx" {
+      [32m+[0m[0m id           = (known after apply)
+      [32m+[0m[0m image_id     = (known after apply)
+      [32m+[0m[0m keep_locally = true
+      [32m+[0m[0m name         = "nginx:alpine"
+      [32m+[0m[0m repo_digest  = (known after apply)
+    }
+
+[1mPlan:[0m [0m2 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  [32m+[0m[0m container_id = (known after apply)
+  [32m+[0m[0m website_url  = "http://localhost:8088"
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
